@@ -1,5 +1,8 @@
+## v1.3
+1. Refactored dependency scope, since we found some leaking of junit into your project
+
 ## v1.2
-1. Ability to parse response body to nested generic type
+1. Ability to parse the response body to nested generic type
    ```Java
    public static void main(String[] args) {
      var cvurl = new CVurl();
@@ -35,10 +38,10 @@
  
      @Test
      public void sexyTest() {
-         //so you are simple man and for you simple http needs you need a simple instrument
+         //so you are a simple man and for you simple HTTP needs you need a simple instrument
          //like this one
          var cVurl = new CVurl();
-         //that's all ! here you go, run explore world wide web, boy
+         //that's all! here you go, run explore the worldwide web, boy
  
          //nice, I see you have your own instances of HttpClient and GenericMapper
          //great, let's build our brand new CVurl with it.
@@ -47,7 +50,7 @@
                  .build());
  
          //now let's make it a lil bit cooler, let's add some requestTimeout
-         //so you don't have to wait for her reply all the day because of bad connection.
+         //so you don't have to wait for her reply all day because of a bad connection.
          //this time let's also create our own httpClient, how about that sounds ?
          var cVurl = new CVurl(Configuration.builder()
                  .executor(Executors.newFixedThreadPool(3))
@@ -55,7 +58,7 @@
                  .build());
          //you see how nice it is, you configured your CVurl and by the way you configured and created your brand new HttpClient.
  
-         //but hey your mate's server always reply in 10 seconds, how would you communicate ?
+         //but hey your mate's server always reply in 10 seconds, how would you communicate?
          //dont worry, buddy, we got you covered, you can configure specific requests
          // with great ease and comfort. Let's say we use just created CVurl
          cVurl.get("http://slow.mate.server.com")
