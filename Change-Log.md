@@ -1,3 +1,7 @@
+## v1.4
+1. Breaking changes: for better Spring compatibility we have changed our Configuration.class -> CVurlConfig.class
+2. Dependencies upgrade
+
 ## v1.3
 1. Refactored dependency scope, since we found some leaking of junit into your project
 
