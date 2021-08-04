@@ -3,7 +3,7 @@
 2. Dependencies upgrade
 
 ## v1.3
-1. Refactored dependency scope, since we found some leaking of junit into your project
+1. Refactored dependency scope, since we found some leaking of JUnit into your project
 
 ## v1.2
 1. Ability to parse the response body to nested generic type
@@ -25,17 +25,17 @@
    So what we tried to achieve introducing those changes:
    * **Better scoping**
    
-     We provided a clean separation of configuration scopes providing general per `CVurl` instance `CVUrlConfiguration` and more specific per request `RequestConfiguration`. `CVurlConfiguration` contains central gears to maintain our wrapper such as `HttpClient`, `GenericMapper` and so on. `RequestConfiguration`, on the other hand, is newly created on each request and serves as a context for different properties of requests such as `requestTimeout`, `acceptCompressed` and so on. I like to think about this way:
+     We provided a clean separation of configuration scopes providing general per `CVurl` instance `CVUrlConfiguration` and more specific per request `RequestConfiguration`. `CVurlConfiguration` contains central gears to maintain our wrapper such as `HttpClient`, `GenericMapper`, and so on. `RequestConfiguration`, on the other hand, is newly created on each request and serves as a context for different properties of requests such as `requestTimeout`, `acceptCompressed`, and so on. I like to think about it this way:
       * One `CVurlConfiguration` per single instance of `CVurl`.
       * `CVurlConfiguration`, as well as central components of the system, contains an instance of `RequestConfiguration` which values will be used as default properties of `RequestConfiguration` created from this `CVurl`. On each sending of actual request (asObject(), asString(), ...) new instance of `RequestConfiguration` will be created with default properties provided by central global `RequestConfiguration` from `CVurlConfiguration`. So...
       * You can control global default properties for all requests, as well as separate property for each separate request, dude! Wow, so much control. Nice...
-   * **Ability to microcontrol but not necessity to microcontrol**
+   * **Ability to micro-control but not a necessity to micro-control**
    
-     We don't force our user to microcontrol everything in order to achieve great performance, we give you the ability to toggle setups with no fuss on a high level and to give specific configurations for specific requests only when is needed.
+     We don't force our users to micro-control everything in order to achieve great performance, we give you the ability to toggle setups with no fuss on a high level and to give specific configurations for specific requests only when is needed.
    * **Ability for us to grow quickly and provide more excellent improvements to `CVurl`**
    * **It's so damn easy!**
 
-     Nice, but what about KISS, dude, users just wanna chill they don't want to be perplexed by atrocious hardship of caring about all this stuff, man - this what you probably could say. And I would reply to you with great confidence: it's easy as pie, relax and just see for yourself:
+     Nice, but what about KISS, dude, users just wanna chill they don't want to be perplexed by the atrocious hardship of caring about all this stuff, man - this is what you probably could say. And I would reply to you with great confidence: it's easy as pie, relax and just see for yourself:
      ```Java
      private HttpClient httpClient = HttpClient.newHttpClient();
      private GenericMapper genericMapper = MapperFactory.createDefault();
