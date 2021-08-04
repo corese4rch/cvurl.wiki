@@ -1,3 +1,5 @@
+## v1.5
+
 ## v1.4
 1. Breaking changes: for better Spring compatibility we have changed our Configuration.class -> CVurlConfig.class
 2. Dependencies upgrade
