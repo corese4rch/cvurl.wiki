@@ -2,13 +2,42 @@
 
 ### Proxy Improvements
 
+```Java
+
+```
 
 ### HEAD and OPTIONS HTTP Methods Support
 
+As of this version, you can send OPTIONS and HEAD requests using cVurl.
+
+_An example with the OPTIONS HTTP method:_
+```Java
+    public static void main(String[] args) {
+        CVurl cVurl = new CVurl();
+
+        Response<String> response = cVurl.options("https://example.org")
+                .asString()
+                .orElseThrow();
+
+        System.out.println(response.status());
+    }
+```
+_An example with the HEAD HTTP method:_
+```Java
+    public static void main(String[] args) {
+        CVurl cVurl = new CVurl();
+
+        Response<String> response = cVurl.head(Url.of("https://example.org").create())
+                .asString()
+                .orElseThrow();
+
+        System.out.println(response.status());
+    }
+```
 
 ### Documentation Updates
 
-
+The project documentation has been revised and improved.
 
 ### Dependency Upgrades
 
@@ -17,7 +46,12 @@
 
 ### Deprecations and Removals
 
-
+* The ```builder``` method that accepts an instance of ```HttpClient``` in ```CVurlConfig``` has been deprecated to support the proxy-per-request functionality. 
+* The ```setIsLogEnable``` method in ```CVurlConfig``` has been deprecated in favor of the newly added ```setLogEnabled``` method. 
+* The constructor that accepts an instance of ```HttpClient``` in ```CVurl``` has been deprecated to support the proxy-per-request functionality. 
+* The ```createHttpClient``` method in ```CVurlConfig``` has been removed.
+* The ```timeout``` method in ```RequestBuilder``` has been removed.
+* Multiple deprecated constructors in ```CVurl``` have been removed.
 
 ---
 ## v1.4
