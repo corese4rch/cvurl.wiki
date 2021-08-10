@@ -1,5 +1,25 @@
-## v1.5
+## What's new in 1.5
 
+### Proxy Improvements
+
+
+### HEAD and OPTIONS HTTP Methods Support
+
+
+### Documentation Updates
+
+
+
+### Dependency Upgrades
+
+* Jackson 2.12.4
+* Slf4j 2.0.0-alpha2
+
+### Deprecations and Removals
+
+
+
+---
 ## v1.4
 1. Breaking changes: for better Spring compatibility we have changed our Configuration.class -> CVurlConfig.class
 2. Dependencies upgrade
