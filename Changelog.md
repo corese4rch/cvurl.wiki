@@ -2,8 +2,57 @@
 
 ### Proxy Improvements
 
+Have you ever had a situation when you need to send requests through a proxy only for specific URLs? If so, this feature is for you. Previously, you needed to create a separate client for these situations. Below you can find an example.
+
 ```Java
 
+    public static void main(String[] args) {
+        // Without Proxy
+        CVurl cVurlWithoutProxy = new CVurl();
+
+        Response<String> responseForCVurlWithoutProxy = cVurlWithoutProxy.get("https://example.org/example")
+                .asString()
+                .orElseThrow();
+
+        System.out.println(responseForCVurlWithoutProxy.getBody());
+
+        // With Proxy
+        CVurlConfig cVurlConfig = CVurlConfig.builder()
+                .proxySelector(ProxySelector.of(new InetSocketAddress("localhost", 5000)))
+                .build();
+        
+        CVurl cVurlWithProxy = new CVurl(cVurlConfig);
+
+        Response<String> responseForCVurlWithProxy = cVurlWithProxy.get("https://example.org")
+                .asString()
+                .orElseThrow();
+
+        System.out.println(responseForCVurlWithProxy.getBody());
+    }
+
+```
+
+Yes, yes, we know what you think about it. Fortunately, this is no longer necessary. Take a look at the example below. As you can see, you can use the same client to send requests with and without a proxy. It's just awfully convenient, isn't it?
+
+```Java
+    public static void main(String[] args) {
+        CVurl cVurl = new CVurl();
+
+        // Without Proxy
+        Response<String> responseForRequestWithoutProxy = cVurl.get("https://example.org/test")
+                .asString()
+                .orElseThrow();
+
+        System.out.println(responseForRequestWithoutProxy.getBody());
+
+        // With Proxy
+        Response<String> responseForRequestWithProxy = cVurl.get("https://example.org")
+                .proxy(CVurlProxy.of("localhost", 5000))
+                .asString()
+                .orElse(new Response<>(null));
+
+        System.out.println(responseForRequestWithProxy.getBody());
+    }
 ```
 
 ### HEAD and OPTIONS HTTP Methods Support
