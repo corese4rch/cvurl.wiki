@@ -1,7 +1,16 @@
 ## What's new in 1.5.1
 
-TBD
+### Dependency Upgrades
 
+* Jackson Databind - 2.13.1 (This version fixes the [DoS](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-2326698) issue)
+* SLF4J API - 2.0.0-alpha5
+* Mockito Core - 4.2.0
+* JUnit - 5.8.2
+* Sonar Maven Plugin - 3.9.1.2184
+* JavaDoc Maven Plugin - 3.3.1
+
+
+---
 
 ## What's new in 1.5
 
